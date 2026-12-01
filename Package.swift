@@ -23,6 +23,7 @@ let package = Package(
         .target(
             name: "StandardCyborgFusion",
             dependencies: [
+                "Eigen",
                 "json",
                 "standard_cyborg",
                 "PoissonRecon",
@@ -32,7 +33,6 @@ let package = Package(
             cxxSettings: [
                 .unsafeFlags(["-fobjc-arc", "-Os", "-fno-math-errno", "-ffast-math", "-std=c++17"]),
                 .headerSearchPath("."),
-                .headerSearchPath("../EigenInclude"),
                 .headerSearchPath("../libigl/include"),
                 .headerSearchPath("../ZipArchiveShim"),
                 .headerSearchPath("StandardCyborgFusion/Algorithm"),
@@ -78,7 +78,6 @@ let package = Package(
                 .define("HAVE_CONFIG_H", to: "1", .when(platforms: [.iOS, .macOS])),
                 .define("HAVE_PTHREAD", to: "1", .when(platforms: [.iOS, .macOS])),
                 .define("GUID_LIBUUID", .when(platforms: [.iOS, .macOS])),
-                .headerSearchPath("../../EigenInclude"),
             ]
         ),
 

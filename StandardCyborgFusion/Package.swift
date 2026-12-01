@@ -34,7 +34,6 @@ let package = Package(
             cxxSettings: [
                 .unsafeFlags(["-fobjc-arc", "-Os", "-fno-math-errno", "-ffast-math", "-std=c++17"]),
                 .headerSearchPath("."),
-                .headerSearchPath("../EigenInclude"),
                 .headerSearchPath("../libigl/include"),
                 .headerSearchPath("StandardCyborgFusion/Algorithm"),
                 .headerSearchPath("StandardCyborgFusion/DataStructures"),
@@ -58,7 +57,6 @@ let package = Package(
                 .define("PROJECT_DIR", to: "\".\""),
                 .unsafeFlags(["-fobjc-arc"]),
                 .headerSearchPath("."),
-                .headerSearchPath("../EigenInclude"),
                 .headerSearchPath("../libigl/include"),
                 .headerSearchPath("../Sources/StandardCyborgFusion/Algorithm"),
                 .headerSearchPath("../Sources/StandardCyborgFusion/DataStructures"),
