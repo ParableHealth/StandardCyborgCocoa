@@ -13,6 +13,7 @@ let package = Package(
         ),
     ],
     dependencies: [
+        .package(path: "../CppDependencies/Eigen"),
         .package(path: "../CppDependencies/json"),
         .package(path: "../CppDependencies/happly"),
         .package(path: "../CppDependencies/nanoflann"),
@@ -25,7 +26,7 @@ let package = Package(
         .target(
             name: "standard_cyborg",
             dependencies: [
-                "happly", "json", "nanoflann", "PoissonRecon", "SparseICP", "stb", "tinygltf"
+                "Eigen", "happly", "json", "nanoflann", "PoissonRecon", "SparseICP", "stb", "tinygltf"
             ],
             path: "Sources/standard_cyborg",
             publicHeadersPath: "include",
@@ -35,7 +36,6 @@ let package = Package(
                 .define("HAVE_CONFIG_H", to: "1", .when(platforms: [.iOS, .macOS])),
                 .define("HAVE_PTHREAD", to: "1", .when(platforms: [.iOS, .macOS])),
                 .define("GUID_LIBUUID", .when(platforms: [.iOS, .macOS])),
-                .headerSearchPath("../../EigenInclude"),
             ]
         ),
     ],

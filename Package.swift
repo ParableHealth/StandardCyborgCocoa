@@ -23,6 +23,7 @@ let package = Package(
         .target(
             name: "StandardCyborgFusion",
             dependencies: [
+                "Eigen",
                 "json",
                 "standard_cyborg",
                 "PoissonRecon",
@@ -32,7 +33,6 @@ let package = Package(
             cxxSettings: [
                 .unsafeFlags(["-fobjc-arc", "-Os", "-fno-math-errno", "-ffast-math", "-std=c++17"]),
                 .headerSearchPath("."),
-                .headerSearchPath("../EigenInclude"),
                 .headerSearchPath("../libigl/include"),
                 .headerSearchPath("../ZipArchiveShim"),
                 .headerSearchPath("StandardCyborgFusion/Algorithm"),
@@ -68,7 +68,7 @@ let package = Package(
         .target(
             name: "standard_cyborg",
             dependencies: [
-                "happly", "json", "nanoflann", "PoissonRecon", "SparseICP", "stb", "tinygltf",
+                "Eigen", "happly", "json", "nanoflann", "PoissonRecon", "SparseICP", "stb", "tinygltf",
             ],
             path: "scsdk/Sources/standard_cyborg",
             publicHeadersPath: "include",
@@ -78,7 +78,6 @@ let package = Package(
                 .define("HAVE_CONFIG_H", to: "1", .when(platforms: [.iOS, .macOS])),
                 .define("HAVE_PTHREAD", to: "1", .when(platforms: [.iOS, .macOS])),
                 .define("GUID_LIBUUID", .when(platforms: [.iOS, .macOS])),
-                .headerSearchPath("../../EigenInclude"),
             ]
         ),
 
@@ -87,6 +86,13 @@ let package = Package(
         // requirement for at least one source file. The nested Package.swift (from
         // when these were standalone packages) must be excluded — SPM treats it as a
         // Swift source file, causing a mixed-language error alongside the ObjC .m file.
+        .target(
+            name: "Eigen",
+            path: "CppDependencies/Eigen",
+            exclude: ["Package.swift"],
+            sources: ["spm_hack_generate_object_file.m"],
+            publicHeadersPath: "include"
+        ),
         .target(
             name: "json",
             path: "CppDependencies/json",

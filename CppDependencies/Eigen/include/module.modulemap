@@ -1,0 +1,5 @@
+// Eigen's internal headers (Eigen/src/**) are not self-contained, so SPM's default
+// umbrella-directory module fails to build. Owning no headers keeps every Eigen
+// include textual.
+module Eigen {
+}
