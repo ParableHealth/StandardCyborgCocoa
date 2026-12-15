@@ -29,8 +29,9 @@ let package = Package(
                 "PoissonRecon",
             ],
             path: "StandardCyborgFusion/Sources",
-            // The tracking classes load their models from a caller-supplied URL. When the models are
-            // package resources, Xcode 27 copies their generated headers to /usr/local/include and fails.
+            // Parable doesn't use these models, and the tracking classes load theirs from a caller-supplied
+            // URL. When the models are package resources, Xcode 27 copies their generated headers to
+            // /usr/local/include and fails.
             exclude: ["StandardCyborgFusion/Models"],
             publicHeadersPath: "include",
             cxxSettings: [
